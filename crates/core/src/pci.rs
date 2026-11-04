@@ -114,7 +114,7 @@ pub struct PnpPci {
 pub fn parse_pnp_pci(pnp: &str) -> Option<PnpPci> {
     let upper = pnp.trim().to_ascii_uppercase();
     let rest = upper.strip_prefix("PCI\\")?;
-    let ids = rest.split('\').next()?;
+    let ids = rest.split('\\').next()?;
     let (mut ven, mut dev, mut subsys, mut rev) = (None, None, None, None);
     for part in ids.split('&') {
         if let Some(v) = part.strip_prefix("VEN_") {
@@ -172,8 +172,8 @@ mod tests {
 
     #[test]
     fn pnp_subsys_is_device_then_vendor() {
-        let p = parse_pnp_pci(r"PCI\VEN_10DE&DEV_2203&SUBSYS_F2941569&REV_A1\4&1234&0&0008")
-            .unwrap();
+        let p =
+            parse_pnp_pci(r"PCI\VEN_10DE&DEV_2203&SUBSYS_F2941569&REV_A1\4&1234&0&0008").unwrap();
         assert_eq!(p.id, PciId::new(0x10de, 0x2203));
         assert_eq!(p.subsys, Some(PciId::new(0x1569, 0xf294)));
         assert_eq!(p.revision, Some(0xa1));
