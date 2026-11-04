@@ -1,0 +1,8 @@
+/target
+*.swp
+.DS_Store
+# Never commit firmware, VBIOS dumps or host probes: they are not ours to publish.
+*.rom
+*.bin
+*.efi
+probe-*.json
